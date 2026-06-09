@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#111111"
+    android:fitsSystemWindows="true">
+
+    <!-- Glow/halo atrás do Lumi -->
+    <View
+        android:id="@+id/lumi_glow"
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:background="@drawable/bg_lumi_glow"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="48dp"/>
+
+    <!-- Mascote Lumi -->
+    <ImageView
+        android:id="@+id/img_lumi"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:src="@drawable/ic_lumi"
+        android:contentDescription="Lumi, a mascote"
+        app:layout_constraintTop_toTopOf="@id/lumi_glow"
+        app:layout_constraintBottom_toBottomOf="@id/lumi_glow"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Card central -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card_completed"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="32dp"
+        app:cardCornerRadius="20dp"
+        app:cardBackgroundColor="#1E1E1E"
+        app:cardElevation="0dp"
+        app:layout_constraintTop_toBottomOf="@id/lumi_glow"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/surface_container_low"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="28dp"
+            android:paddingBottom="32dp">
+
+            <!-- Ícone estrela -->
+            <ImageView
+                android:id="@+id/ic_star_badge"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginBottom="16dp"
+                android:contentDescription="Estrela de conquista"
+                android:src="@drawable/ic_star"
+                app:tint="@color/secondary" />
+
+            <!-- Título -->
+            <TextView
+                android:id="@+id/tv_book_completed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:fontFamily="@font/nunito_sans_bold"
+                android:text="Livro Concluído!"
+                android:textColor="#FFFFFF"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <!-- Subtítulo -->
+            <TextView
+                android:id="@+id/tv_subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.4"
+                android:text="Você terminou mais uma aventura incrível. Continue assim, explorador!"
+                android:textColor="#AAAAAA"
+                android:textSize="15sp" />
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Pergunta de reação -->
+    <TextView
+        android:id="@+id/tv_reaction_question"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Como você se sentiu?"
+        android:textColor="#CCCCCC"
+        android:textSize="16sp"
+        android:layout_marginTop="32dp"
+        app:layout_constraintTop_toBottomOf="@id/card_completed"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Emojis de reação -->
+    <LinearLayout
+        android:id="@+id/layout_reactions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="16dp"
+        android:layout_marginHorizontal="24dp"
+        app:layout_constraintTop_toBottomOf="@id/tv_reaction_question"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Feliz -->
+        <ImageView
+            android:id="@+id/emoji_happy"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:src="@drawable/ic_emoji_star_eyes"
+            android:contentDescription="Adorei"
+            android:padding="4dp"
+            android:layout_marginHorizontal="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/bg_emoji_selector"/>
+
+        <!-- Pensativo -->
+        <ImageView
+            android:id="@+id/emoji_thinking"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:src="@drawable/ic_emoji_thinking"
+            android:contentDescription="Fiquei pensando"
+            android:padding="4dp"
+            android:layout_marginHorizontal="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/bg_emoji_selector"/>
+
+        <!-- Coração -->
+        <ImageView
+            android:id="@+id/emoji_love"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:src="@drawable/ic_emoji_hearts"
+            android:contentDescription="Amei"
+            android:padding="4dp"
+            android:layout_marginHorizontal="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/bg_emoji_selector"/>
+
+        <!-- Surpreso -->
+        <ImageView
+            android:id="@+id/emoji_surprised"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:src="@drawable/ic_emoji_surprised"
+            android:contentDescription="Me surpreendeu"
+            android:padding="4dp"
+            android:layout_marginHorizontal="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/bg_emoji_selector"/>
+
+        <!-- Gargalhada -->
+        <ImageView
+            android:id="@+id/emoji_laugh"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:src="@drawable/ic_emoji_laugh"
+            android:contentDescription="Ri muito"
+            android:padding="4dp"
+            android:layout_marginHorizontal="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/bg_emoji_selector"/>
+
+    </LinearLayout>
+
+    <!-- Botão Voltar ao Mundo -->
+    <Button
+        android:id="@+id/btn_back_to_world"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginBottom="36dp"
+        android:text="VOLTAR AO MUNDO →"
+        android:textColor="#111111"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:backgroundTint="#F5C842"
+        android:stateListAnimator="@null"
+        style="@style/Widget.MaterialComponents.Button"
+        app:cornerRadius="28dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
